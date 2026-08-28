@@ -1,0 +1,22 @@
+{
+  "enrollments": [
+    {
+      "id": "8425aad5-a171-4b71-9bc0-d52a1f1ed66d",
+      "name": "Test User",
+      "email": "test@test.com",
+      "plan": "monthly",
+      "createdAt": "2026-08-28T12:37:39.285Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "92052c3c-36ce-494c-80f7-b8607afcd62d",
+      "name": "ImmoSmart AI",
+      "description": "",
+      "level": "A1",
+      "pdfPath": "uploads/3453792d-8155-4080-843e-2b5b8520bed3.pdf",
+      "audioPath": null,
+      "createdAt": "2026-08-28T12:47:05.267Z"
+    }
+  ]
+}

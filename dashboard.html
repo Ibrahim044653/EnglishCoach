@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses — EnglishCoach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="EnglishCoach home"><span class="brand-mark">e</span><span>English<span>Coach</span></span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/#methode" data-i18n="nav_method">The method</a>
+      <a href="/#cours" data-i18n="nav_lessons">Lessons</a>
+      <a href="/#tarifs" data-i18n="nav_pricing">Pricing</a>
+      <a href="/#temoignages" data-i18n="nav_reviews">Reviews</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-toggle" id="langToggle" aria-label="Change language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langCurrentLabel">EN</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" hidden>
+          <button class="lang-option" data-lang-btn="en">🇬🇧 English</button>
+          <button class="lang-option" data-lang-btn="fr">🇫🇷 Français</button>
+          <button class="lang-option" data-lang-btn="es">🇪🇸 Español</button>
+          <button class="lang-option" data-lang-btn="pt">🇵🇹 Português</button>
+        </div>
+      </div>
+      <div class="header-user" id="headerUser">
+        <span id="headerUserName"></span>
+        <span id="headerPlanBadgeSmall" class="plan-badge"></span>
+        <button class="button button-small button-ghost" id="headerLogout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main section-shell">
+
+    <!-- Hero -->
+    <div class="dash-hero">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="dash_eyebrow">Your learning space</span></p>
+        <h1 id="dashWelcome" data-i18n="dash_page_title">Your lessons</h1>
+        <p id="dashPlanBadge"></p>
+      </div>
+      <div id="dashUpgradeNotice" hidden>
+        <div class="upgrade-banner">
+          <div>
+            <h3 data-i18n="dash_upgrade_title">Unlock all lessons</h3>
+            <p id="upgradeBannerText" data-i18n="dash_upgrade_desc">You have access to free starter lessons. Upgrade to unlock the full library.</p>
+          </div>
+          <a href="/#tarifs" class="button button-primary" data-i18n="btn_upgrade">Upgrade now →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses table -->
+    <div class="courses-table-wrap">
+      <table class="courses-table" id="coursesTable">
+        <thead>
+          <tr>
+            <th data-i18n="tbl_level">Level</th>
+            <th data-i18n="tbl_course">Course</th>
+            <th data-i18n="tbl_description">Description</th>
+            <th class="col-action" data-i18n="tbl_pdf">PDF</th>
+            <th class="col-action" data-i18n="tbl_audio">Audio</th>
+          </tr>
+        </thead>
+        <tbody id="coursesBody">
+          <!-- skeleton rows -->
+          <tr class="skeleton-row"><td colspan="5"><div class="skeleton" style="height:22px;border-radius:4px"></div></td></tr>
+          <tr class="skeleton-row"><td colspan="5"><div class="skeleton" style="height:22px;border-radius:4px"></div></td></tr>
+          <tr class="skeleton-row"><td colspan="5"><div class="skeleton" style="height:22px;border-radius:4px"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" hidden style="text-align:center;padding:80px 20px;">
+      <p style="font-size:2.2rem;margin-bottom:16px">📚</p>
+      <h2 style="font-size:1.4rem;margin-bottom:10px" data-i18n="no_courses_title">No courses yet</h2>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:24px" data-i18n="no_courses_desc">Your coach hasn't added any lessons yet. Check back soon.</p>
+      <a href="/" class="button button-outline" data-i18n="btn_back_home">Back to home</a>
+    </div>
+  </main>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

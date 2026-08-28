@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EnglishCoach — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Auth modal -->
+  <div class="auth-overlay" id="authOverlay" hidden>
+    <div class="auth-box">
+      <div class="auth-logo"><span class="brand-mark-a">e</span></div>
+      <h2>Admin Access</h2>
+      <p>Enter your admin key to continue.</p>
+      <form id="authForm" novalidate>
+        <div class="auth-field">
+          <label for="adminKeyInput">Admin key</label>
+          <input type="password" id="adminKeyInput" placeholder="••••••••" autocomplete="current-password">
+          <span class="auth-error" id="authError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary auth-btn">Unlock dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a class="sidebar-brand" href="#">
+          <span class="brand-mark-a">e</span>
+          <span>English<strong>Coach</strong></span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-section="courses">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Courses
+        </button>
+        <button class="nav-item" data-section="enrollments">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Enrollments
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logoutBtn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="content-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-right">
+          <span class="topbar-label" id="topbarLabel">Dashboard</span>
+        </div>
+      </header>
+
+      <!-- Dashboard section -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <h1>Dashboard</h1>
+          <p>Overview of your EnglishCoach platform</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card loading">
+            <div class="stat-icon stat-purple">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value" id="statEnrollments">—</span>
+              <span class="stat-label">Total Enrollments</span>
+            </div>
+          </div>
+          <div class="stat-card loading">
+            <div class="stat-icon stat-green">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value" id="statMonthly">—</span>
+              <span class="stat-label">Monthly Plans</span>
+            </div>
+          </div>
+          <div class="stat-card loading">
+            <div class="stat-icon stat-coral">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value" id="statYearly">—</span>
+              <span class="stat-label">Yearly Plans</span>
+            </div>
+          </div>
+          <div class="stat-card loading">
+            <div class="stat-icon stat-yellow">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value" id="statRevenue">—</span>
+              <span class="stat-label">Revenue Estimate</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-courses-row">
+          <div class="stat-card stat-card-wide loading">
+            <div class="stat-icon stat-purple">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value" id="statCourses">—</span>
+              <span class="stat-label">Total Courses</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses section -->
+      <section class="panel" id="panel-courses">
+        <div class="panel-header">
+          <h1>Courses</h1>
+          <p>Upload and manage your lesson library</p>
+        </div>
+
+        <div class="upload-card">
+          <h3>Upload a new course</h3>
+          <form class="upload-form" id="courseForm" enctype="multipart/form-data" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courseName">Course name <span class="req">*</span></label>
+                <input type="text" id="courseName" name="name" placeholder="e.g. Everyday English" required>
+              </div>
+              <div class="form-group">
+                <label for="courseLevel">Level <span class="req">*</span></label>
+                <select id="courseLevel" name="level" required>
+                  <option value="">Select level</option>
+                  <option value="A1">A1 — Beginner</option>
+                  <option value="A2">A2 — Elementary</option>
+                  <option value="B1">B1 — Intermediate</option>
+                  <option value="B2">B2 — Upper Intermediate</option>
+                  <option value="C1">C1 — Advanced</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="courseDesc">Description</label>
+              <textarea id="courseDesc" name="description" rows="2" placeholder="Short description of this course..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pdfFile">PDF lesson file</label>
+                <div class="file-input-wrap">
+                  <input type="file" id="pdfFile" name="pdfFile" accept=".pdf">
+                  <label for="pdfFile" class="file-label">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Choose PDF
+                  </label>
+                  <span class="file-name" id="pdfName">No file chosen</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="audioFile">Audio file</label>
+                <div class="file-input-wrap">
+                  <input type="file" id="audioFile" name="audioFile" accept="audio/*,.mp3,.wav,.m4a">
+                  <label for="audioFile" class="file-label">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Choose Audio
+                  </label>
+                  <span class="file-name" id="audioName">No file chosen</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-group" style="flex-direction:row;align-items:center;gap:10px;margin-top:4px">
+              <input type="checkbox" id="isFree" name="isFree" value="true" style="width:16px;height:16px;accent-color:#5d3bce;cursor:pointer">
+              <label for="isFree" style="margin:0;font-size:.82rem;cursor:pointer">Mark as <strong>free</strong> lesson (accessible without subscription)</label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="courseSubmit">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Upload Course
+              </button>
+            </div>
+            <div class="form-status" id="courseFormStatus"></div>
+          </form>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Course library</h3>
+            <button class="btn btn-outline btn-sm" id="refreshCourses">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table id="coursesTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Level</th>
+                  <th>Access</th>
+                  <th>PDF</th>
+                  <th>Audio</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coursesBody">
+                <tr><td colspan="6" class="table-empty">Loading courses…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enrollments section -->
+      <section class="panel" id="panel-enrollments">
+        <div class="panel-header">
+          <h1>Registered Users</h1>
+          <p>All learners who created an account on the platform</p>
+        </div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Users</h3>
+            <span class="table-count" id="enrollCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="enrollmentsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Plan</th>
+                  <th>Registered</th>
+                </tr>
+              </thead>
+              <tbody id="enrollmentsBody">
+                <tr><td colspan="4" class="table-empty">Loading users…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="enrollPagination">
+            <button class="btn btn-outline btn-sm" id="prevPage" disabled>← Previous</button>
+            <span class="page-info" id="pageInfo">Page 1</span>
+            <button class="btn btn-outline btn-sm" id="nextPage" disabled>Next →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Edit course modal -->
+  <div class="confirm-overlay" id="editOverlay" hidden>
+    <div class="confirm-box" style="max-width:560px;width:100%;">
+      <h3 style="margin-bottom:6px">Edit course</h3>
+      <p style="color:var(--muted);font-size:.8rem;margin-bottom:20px">Update course info. Leave file fields empty to keep existing files.</p>
+      <form id="editForm" enctype="multipart/form-data" novalidate>
+        <input type="hidden" id="editCourseId">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editName">Course name <span class="req">*</span></label>
+            <input type="text" id="editName" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="editLevel">Level <span class="req">*</span></label>
+            <select id="editLevel" name="level" required>
+              <option value="A1">A1 — Beginner</option>
+              <option value="A2">A2 — Elementary</option>
+              <option value="B1">B1 — Intermediate</option>
+              <option value="B2">B2 — Upper Intermediate</option>
+              <option value="C1">C1 — Advanced</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editDesc">Description</label>
+          <textarea id="editDesc" name="description" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editPdf">Replace PDF <small style="color:var(--muted)">(optional)</small></label>
+            <div class="file-input-wrap">
+              <input type="file" id="editPdf" name="pdfFile" accept=".pdf">
+              <label for="editPdf" class="file-label">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Choose PDF
+              </label>
+              <span class="file-name" id="editPdfName">Keep existing</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editAudio">Replace Audio <small style="color:var(--muted)">(optional)</small></label>
+            <div class="file-input-wrap">
+              <input type="file" id="editAudio" name="audioFile" accept="audio/*,.mp3,.wav,.m4a">
+              <label for="editAudio" class="file-label">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Choose Audio
+              </label>
+              <span class="file-name" id="editAudioName">Keep existing</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group" style="flex-direction:row;align-items:center;gap:10px;margin-top:4px">
+          <input type="checkbox" id="editIsFree" name="isFree" value="true" style="width:16px;height:16px;accent-color:#5d3bce;cursor:pointer">
+          <label for="editIsFree" style="margin:0;font-size:.82rem;cursor:pointer">Mark as <strong>free</strong> lesson</label>
+        </div>
+        <div class="confirm-actions" style="margin-top:22px">
+          <button type="button" class="btn btn-outline" id="editCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="editSubmit">Save changes</button>
+        </div>
+        <div class="form-status" id="editFormStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm delete modal -->
+  <div class="confirm-overlay" id="confirmOverlay" hidden>
+    <div class="confirm-box">
+      <h3>Delete course?</h3>
+      <p>This will permanently remove the course and its files. This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-outline" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin toast -->
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

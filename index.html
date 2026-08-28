@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EnglishCoach helps you speak English faster with self-paced PDF and audio lessons built for shadowing.">
+  <title>EnglishCoach — English, on your terms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> <span data-i18n="announcement_text">September enrollment is now open</span> <a href="#tarifs" data-i18n="announcement_link">See the offer</a></div>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="EnglishCoach home"><span class="brand-mark">e</span><span>English<span>Coach</span></span></a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#methode" data-i18n="nav_method">The method</a>
+      <a href="#cours" data-i18n="nav_lessons">Lessons</a>
+      <a href="#tarifs" data-i18n="nav_pricing">Pricing</a>
+      <a href="#temoignages" data-i18n="nav_reviews">Reviews</a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-toggle" id="langToggle" aria-label="Change language">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langCurrentLabel">EN</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" hidden>
+          <button class="lang-option" data-lang-btn="en">🇬🇧 English</button>
+          <button class="lang-option" data-lang-btn="fr">🇫🇷 Français</button>
+          <button class="lang-option" data-lang-btn="es">🇪🇸 Español</button>
+          <button class="lang-option" data-lang-btn="pt">🇵🇹 Português</button>
+        </div>
+      </div>
+      <button class="button button-small button-ghost header-login" id="headerLogin" data-i18n="btn_login">Login</button>
+      <button class="button button-small button-primary header-cta" data-enroll><span data-i18n="btn_signup_free">Sign up free</span> <span>↗</span></button>
+      <div class="header-user" id="headerUser" hidden>
+        <span id="headerUserName"></span>
+        <a href="/dashboard.html" class="button button-small button-outline" data-i18n="btn_my_courses">My courses</a>
+        <button class="button button-small button-ghost" id="headerLogout" data-i18n="btn_logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero_eyebrow">English for real life</span></p>
+        <h1><span data-i18n="hero_title">Speak English.</span><br><em data-i18n="hero_title_em">For real.</em></h1>
+        <p class="hero-text" data-i18n="hero_subtitle">A clear method, practical lessons and shadowing to make English a habit — not homework.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" data-enroll><span data-i18n="btn_start_today">Start learning today</span> <span>↗</span></button>
+          <a class="text-link" href="#methode"><span data-i18n="link_discover_method">Discover the method</span> <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>AM</span><span>SK</span><span>JD</span><span>+</span></div><div><strong data-i18n="proof_learners">2,400+</strong><small data-i18n="proof_active">active learners</small></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="lesson-window">
+          <div class="lesson-top"><span class="live-pill"><i></i> In progress</span><span>Module 03 / 08</span></div>
+          <div class="lesson-image"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85" alt="Two learners working together"></div>
+          <p class="lesson-label">Daily conversations</p><h3>Making plans<br>with confidence</h3>
+          <div class="lesson-progress"><div><span></span></div><small>12:48 / 18:00</small></div>
+          <div class="lesson-actions"><button class="play-button" aria-label="Play audio">&#x25B6;</button><div><strong>Shadowing audio</strong><small>Repeat after me</small></div><span class="waveform">&#x2581;&#x2583;&#x2585;&#x2583;&#x2586;&#x2587;&#x2585;&#x2583;&#x2582;</span></div>
+        </div>
+        <div class="floating-note note-streak"><span>&#x2726;</span><strong>12 days</strong><small>on a streak</small></div>
+        <div class="floating-note note-level"><span class="level-icon">&#x2191;</span><strong>+18%</strong><small>this month</small></div>
+      </div>
+    </section>
+
+    <section class="logo-strip"><p data-i18n="logo_strip_text">A method used by learners in</p><div><span>PARIS</span><span>LYON</span><span>DAKAR</span><span>BRUSSELS</span><span>MONTREAL</span></div></section>
+
+    <section class="section-shell method-section" id="methode">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="method_eyebrow">The method</span></p>
+        <h2><span data-i18n="method_title">Step by step,</span><br><em data-i18n="method_title_em">the breakthrough.</em></h2>
+        <p data-i18n="method_subtitle">Everything you need to make steady progress, without getting lost in the rules.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3 data-i18n="step1_title">Set your own pace</h3>
+          <p data-i18n="step1_desc">Lessons of 15 to 25 minutes that fit naturally into your real life.</p>
+          <button class="step-link" data-enroll><span data-i18n="step1_link">Browse lessons</span> <span>↗</span></button>
+        </article>
+        <article class="step featured-step">
+          <span class="step-number">02</span>
+          <div class="step-icon">◌</div>
+          <h3 data-i18n="step2_title">Listen. Repeat. Speak.</h3>
+          <p data-i18n="step2_desc">Shadowing turns every audio into a natural conversation. Your ear opens, your voice follows.</p>
+          <button class="step-link" data-enroll><span data-i18n="step2_link">Try the method</span> <span>↗</span></button>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3 data-i18n="step3_title">See your progress</h3>
+          <p data-i18n="step3_desc">Your personal space keeps track of completed lessons, practice time and your next step.</p>
+          <button class="step-link" data-enroll><span data-i18n="step3_link">Explore your space</span> <span>↗</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="course-section" id="cours">
+      <div class="section-shell course-layout">
+        <div class="course-copy">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> <span data-i18n="course_eyebrow">Your space</span></p>
+          <h2><span data-i18n="course_title">The right lesson,</span><br><em data-i18n="course_title_em">right on time.</em></h2>
+          <p data-i18n="course_desc">Access your PDF and audio lesson library from your phone, tablet or computer.</p>
+          <button class="button button-light" data-enroll><span data-i18n="course_btn">View the library</span> <span>↗</span></button>
+        </div>
+        <div class="dashboard">
+          <div class="dashboard-bar"><span data-i18n="dash_greeting">Good morning, Sarah ✦</span><small data-i18n="dash_progress_label">Your progress</small></div>
+          <div class="progress-card">
+            <div>
+              <small>Overall progress</small>
+              <strong>42%</strong>
+              <p><span class="green-dot"></span> <span data-i18n="dash_week">+8% this week</span></p>
+            </div>
+            <div class="progress-ring"><b>42</b><span>%</span></div>
+          </div>
+          <div class="course-list">
+            <div class="course-row"><span class="course-thumb purple-thumb">A1</span><div><strong>Everyday English</strong><small>Lesson 04 &middot; PDF + Audio</small></div><span class="row-status done">&#x2713;</span></div>
+            <div class="course-row"><span class="course-thumb green-thumb">A2</span><div><strong>Speak with confidence</strong><small>Lesson 02 &middot; PDF + Audio</small></div><span class="row-status">&#x2192;</span></div>
+            <div class="course-row"><span class="course-thumb yellow-thumb">B1</span><div><strong>English at work</strong><small>Lesson 01 &middot; PDF + Audio</small></div><span class="row-status locked">&bull;</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section section-shell" id="tarifs">
+      <div class="pricing-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="pricing_eyebrow">Simple as that</span></p>
+        <h2><span data-i18n="pricing_title">Start free.</span><br><em data-i18n="pricing_title_em">Upgrade when ready.</em></h2>
+        <p data-i18n="pricing_subtitle">No credit card for the free plan. Upgrade anytime to unlock all lessons.</p>
+      </div>
+      <div class="price-cards-grid">
+        <!-- Free card -->
+        <div class="price-card price-card-free">
+          <div class="price-top">
+            <span class="popular" style="background:#e0ffe0;color:#2a6b2a;" data-i18n="plan_free_badge">Free forever</span>
+            <h3 data-i18n="plan_free_name">Starter</h3>
+            <p data-i18n="plan_free_desc">Try 2 lessons at no cost.</p>
+          </div>
+          <div class="price-amount"><strong>$0</strong><small>forever</small></div>
+          <ul class="price-features">
+            <li data-i18n="plan_free_f1">✓ 2 starter lessons (A1)</li>
+            <li data-i18n="plan_free_f2">✓ PDF downloads</li>
+            <li data-i18n="plan_free_f3">✓ Audio shadowing</li>
+            <li style="color:#ccc;" data-i18n="plan_free_f4">✗ Full lesson library</li>
+            <li style="color:#ccc;" data-i18n="plan_free_f5">✗ Progress tracking</li>
+          </ul>
+          <button class="button button-outline full-button" data-register-free data-i18n="plan_free_btn">Create free account ↗</button>
+        </div>
+        <!-- Monthly card -->
+        <div class="price-card price-card-paid">
+          <div class="price-top">
+            <span class="popular" data-i18n="plan_monthly_badge">Most popular</span>
+            <h3 data-i18n="plan_monthly_name">Monthly</h3>
+            <p data-i18n="plan_monthly_desc">Full access, cancel anytime.</p>
+          </div>
+          <div class="price-amount"><strong>$10<small>/mo</small></strong></div>
+          <ul class="price-features">
+            <li data-i18n="plan_monthly_f1">✓ All lessons (A1 → C1)</li>
+            <li data-i18n="plan_monthly_f2">✓ PDF + Audio downloads</li>
+            <li data-i18n="plan_monthly_f3">✓ Progress tracking</li>
+            <li data-i18n="plan_monthly_f4">✓ New lessons monthly</li>
+            <li data-i18n="plan_monthly_f5">✓ Cancel anytime</li>
+          </ul>
+          <button class="button button-primary full-button" data-enroll data-plan="monthly" data-i18n="plan_monthly_btn">Start monthly ↗</button>
+          <small class="secure-note" data-i18n="plan_monthly_secure">✓ Instant access · Secure payment</small>
+        </div>
+        <!-- Yearly card -->
+        <div class="price-card price-card-paid">
+          <div class="price-top">
+            <span class="popular" style="background:#ffe8b5;color:#8b5c00;" data-i18n="plan_yearly_badge">Best value</span>
+            <h3 data-i18n="plan_yearly_name">Yearly</h3>
+            <p data-i18n="plan_yearly_desc">One payment, full year.</p>
+          </div>
+          <div class="price-amount"><strong>$100<small>/yr</small></strong><em class="save-badge" data-i18n="plan_yearly_save">Save $20</em></div>
+          <ul class="price-features">
+            <li data-i18n="plan_yearly_f1">✓ Everything in Monthly</li>
+            <li data-i18n="plan_yearly_f2">✓ Priority support</li>
+            <li data-i18n="plan_yearly_f3">✓ Offline downloads</li>
+            <li data-i18n="plan_yearly_f4">✓ Bonus pronunciation module</li>
+            <li data-i18n="plan_yearly_f5">✓ One-time payment</li>
+          </ul>
+          <button class="button button-primary full-button" data-enroll data-plan="yearly" data-i18n="plan_yearly_btn">Start yearly ↗</button>
+          <small class="secure-note" data-i18n="plan_yearly_secure">✓ Instant access · Secure payment</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial-section" id="temoignages">
+      <div class="section-shell">
+        <div class="testimonial-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="testimonial_eyebrow">They are speaking up</span></p>
+            <h2><span data-i18n="testimonial_title">Progress you can</span><br><em data-i18n="testimonial_title_em">actually hear.</em></h2>
+          </div>
+          <div class="quote-mark">"</div>
+        </div>
+        <div class="testimonials-grid">
+          <blockquote><div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><p>"In three weeks, I stopped translating in my head. The audio format really changes everything."</p><footer><span class="quote-avatar">NC</span><span><strong>Nadia C.</strong><small>Learner since 2024</small></span></footer></blockquote>
+          <blockquote><div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><p>"The lessons are short, useful and I can do them on the train. It is the first time I have stayed consistent."</p><footer><span class="quote-avatar coral">ML</span><span><strong>Marc L.</strong><small>Learner since 2023</small></span></footer></blockquote>
+          <blockquote><div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><p>"I prepared my professional meetings with EnglishCoach. I finally feel confident speaking English."</p><footer><span class="quote-avatar yellow">AS</span><span><strong>Aicha S.</strong><small>Learner since 2024</small></span></footer></blockquote>
+          <blockquote><div class="stars">&#x2605;&#x2605;&#x2605;&#x2605;&#x2605;</div><p>"The method is simple but so well designed. My accent and confidence have improved together."</p><footer><span class="quote-avatar blue">TB</span><span><strong>Thomas B.</strong><small>Learner since 2022</small></span></footer></blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="section-shell footer-layout">
+      <div>
+        <a class="brand footer-brand" href="#accueil"><span class="brand-mark">e</span><span>English<span>Coach</span></span></a>
+        <p data-i18n="footer_tagline">Speak better. Live bigger.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong data-i18n="footer_explore">Explore</strong>
+          <a href="#methode" data-i18n="nav_method">The method</a>
+          <a href="#cours" data-i18n="nav_lessons">Lessons</a>
+          <a href="#tarifs" data-i18n="nav_pricing">Pricing</a>
+        </div>
+        <div>
+          <strong data-i18n="footer_contact">Get in touch</strong>
+          <a href="mailto:hello@englishcoach.co">hello@englishcoach.co</a>
+          <a href="tel:+33184801234">+33 1 84 80 12 34</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" data-i18n="footer_instagram">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="section-shell footer-bottom">
+      <span data-i18n="footer_copyright">&#x00A9; 2025 EnglishCoach</span>
+      <span data-i18n="footer_made">Made for curious minds, everywhere.</span>
+      <a href="#accueil" data-i18n="footer_back_top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Language picker modal (shown on first visit) -->
+  <div class="modal-overlay lang-picker-overlay" id="langPickerOverlay" hidden>
+    <div class="modal-box lang-picker-box">
+      <div class="modal-header" style="margin-bottom:32px">
+        <span class="brand-mark modal-brand-mark">e</span>
+        <h2 data-i18n="lang_picker_title">Choose your language</h2>
+        <p data-i18n="lang_picker_subtitle">Choisissez / Elija / Escolha</p>
+      </div>
+      <div class="lang-picker-grid">
+        <button class="lang-card" data-pick-lang="en">
+          <span class="lang-flag">🇬🇧</span>
+          <span class="lang-name">English</span>
+        </button>
+        <button class="lang-card" data-pick-lang="fr">
+          <span class="lang-flag">🇫🇷</span>
+          <span class="lang-name">Français</span>
+        </button>
+        <button class="lang-card" data-pick-lang="es">
+          <span class="lang-flag">🇪🇸</span>
+          <span class="lang-name">Español</span>
+        </button>
+        <button class="lang-card" data-pick-lang="pt">
+          <span class="lang-flag">🇵🇹</span>
+          <span class="lang-name">Português</span>
+        </button>
+      </div>
+      <p class="lang-picker-hint" data-i18n="lang_picker_hint">You can change this anytime in the menu</p>
+    </div>
+  </div>
+
+  <!-- Enrollment modal (paid plans) -->
+  <div class="modal-overlay" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <span class="brand-mark modal-brand-mark">e</span>
+        <h2 id="modalTitle" data-i18n="modal_enroll_title">Start your trial</h2>
+        <p data-i18n="modal_enroll_subtitle">Join 2,400+ learners. Cancel anytime.</p>
+      </div>
+      <form class="enroll-form" id="enrollForm" novalidate>
+        <div class="form-group">
+          <label for="enrollName" data-i18n="label_name">Full name</label>
+          <input type="text" id="enrollName" name="name" data-i18n-placeholder="placeholder_name" placeholder="e.g. Nadia Coulibaly" autocomplete="name" required>
+          <span class="field-error" id="nameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="enrollEmail" data-i18n="label_email">Email address</label>
+          <input type="email" id="enrollEmail" name="email" data-i18n-placeholder="placeholder_email" placeholder="you@example.com" autocomplete="email" required>
+          <span class="field-error" id="emailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="enrollPassword" data-i18n="label_password">Password</label>
+          <input type="password" id="enrollPassword" name="password" data-i18n-placeholder="placeholder_password_min" placeholder="Min. 6 characters" required>
+          <span class="field-error" id="enrollPasswordError"></span>
+        </div>
+        <div class="form-group">
+          <label data-i18n="label_plan">Choose your plan</label>
+          <div class="plan-options">
+            <label class="plan-option active" id="planMonthly">
+              <input type="radio" name="plan" value="monthly" checked>
+              <span class="plan-info">
+                <strong data-i18n="plan_monthly_label">$10 / month</strong>
+                <span data-i18n="plan_monthly_caption">Cancel anytime</span>
+              </span>
+              <span class="plan-check">&#x2713;</span>
+            </label>
+            <label class="plan-option" id="planYearly">
+              <input type="radio" name="plan" value="yearly">
+              <span class="plan-info">
+                <strong data-i18n="plan_yearly_label">$100 / year</strong>
+                <span data-i18n="plan_yearly_caption">Save $20 — best value</span>
+              </span>
+              <span class="plan-check">&#x2713;</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="button button-primary full-button enroll-submit" id="enrollSubmit" data-i18n="btn_start_trial">
+          Start my trial →
+        </button>
+        <p class="modal-secure" data-i18n="modal_secure">&#x2713; Instant access &middot; No commitment &middot; Secure payment</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login modal -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="loginModalClose">&times;</button>
+      <div class="modal-header">
+        <span class="brand-mark modal-brand-mark">e</span>
+        <h2 id="loginModalTitle" data-i18n="modal_login_title">Welcome back</h2>
+        <p data-i18n="modal_login_subtitle">Log in to access your lessons.</p>
+      </div>
+      <form class="enroll-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" data-i18n="label_email">Email address</label>
+          <input type="email" id="loginEmail" data-i18n-placeholder="placeholder_email" placeholder="you@example.com" required>
+          <span class="field-error" id="loginEmailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="label_password">Password</label>
+          <input type="password" id="loginPassword" data-i18n-placeholder="placeholder_password" placeholder="Your password" required>
+          <span class="field-error" id="loginPasswordError"></span>
+        </div>
+        <button type="submit" class="button button-primary full-button" id="loginSubmit" data-i18n="btn_login_submit">Log in →</button>
+        <p style="text-align:center;margin-top:14px;font-size:.78rem;color:var(--muted)"><span data-i18n="link_no_account">No account?</span> <button type="button" class="link-btn" id="switchToRegister" data-i18n="switch_to_register">Create one free</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register modal (free plan) -->
+  <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="registerModalClose">&times;</button>
+      <div class="modal-header">
+        <span class="brand-mark modal-brand-mark">e</span>
+        <h2 id="registerModalTitle" data-i18n="modal_register_title">Create your account</h2>
+        <p data-i18n="modal_register_subtitle">Free forever. No credit card needed.</p>
+      </div>
+      <form class="enroll-form" id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="regName" data-i18n="label_name">Full name</label>
+          <input type="text" id="regName" data-i18n-placeholder="placeholder_name" placeholder="e.g. Nadia Coulibaly" required>
+          <span class="field-error" id="regNameError"></span>
+        </div>
+        <div class="form-group">
+          <label for="regEmail" data-i18n="label_email">Email address</label>
+          <input type="email" id="regEmail" data-i18n-placeholder="placeholder_email" placeholder="you@example.com" required>
+          <span class="field-error" id="regEmailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="regPassword" data-i18n="label_password">Password</label>
+          <input type="password" id="regPassword" data-i18n-placeholder="placeholder_password_min" placeholder="Min. 6 characters" required>
+          <span class="field-error" id="regPasswordError"></span>
+        </div>
+        <input type="hidden" id="regPlan" value="free">
+        <div class="plan-choice" id="regPlanChoice">
+          <p style="font-size:.75rem;font-weight:700;margin:0 0 8px;" data-i18n="label_choose_plan">Choose plan:</p>
+          <label class="plan-option active" data-plan-opt="free">
+            <input type="radio" name="regPlanRadio" value="free" checked>
+            <span class="plan-info"><strong data-i18n="plan_free_label">Free</strong><span data-i18n="plan_free_caption">2 starter lessons</span></span>
+            <span class="plan-check">&#x2713;</span>
+          </label>
+          <label class="plan-option" data-plan-opt="monthly">
+            <input type="radio" name="regPlanRadio" value="monthly">
+            <span class="plan-info"><strong>$10/mo</strong><span>Full access</span></span>
+            <span class="plan-check">&#x2713;</span>
+          </label>
+          <label class="plan-option" data-plan-opt="yearly">
+            <input type="radio" name="regPlanRadio" value="yearly">
+            <span class="plan-info"><strong>$100/yr</strong><span data-i18n="plan_yearly_caption">Save $20 — best value</span></span>
+            <span class="plan-check">&#x2713;</span>
+          </label>
+        </div>
+        <button type="submit" class="button button-primary full-button" id="registerSubmit" data-i18n="btn_create_account">Create account →</button>
+        <p style="text-align:center;margin-top:14px;font-size:.78rem;color:var(--muted)"><span data-i18n="link_have_account">Already have an account?</span> <button type="button" class="link-btn" id="switchToLogin" data-i18n="switch_to_login">Log in</button></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
