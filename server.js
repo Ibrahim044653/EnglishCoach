@@ -17,7 +17,9 @@ const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret_change_me';
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
 // ── Paths ─────────────────────────────────────────────────────────────────────
-const UPLOADS_DIR = path.join(__dirname, 'uploads');
+// On Vercel the filesystem is read-only except /tmp
+const IS_VERCEL = !!process.env.VERCEL;
+const UPLOADS_DIR = IS_VERCEL ? '/tmp/uploads' : path.join(__dirname, 'uploads');
 const ADMIN_DIR = path.join(__dirname, 'admin');
 
 // Ensure uploads directory exists
@@ -40,8 +42,17 @@ app.use(express.urlencoded({ extended: true }));
 
 // Static files
 app.use(express.static(__dirname));
-app.use('/uploads', express.static(UPLOADS_DIR));
 app.use('/admin', express.static(ADMIN_DIR));
+
+// Serve uploads — on Vercel files live in /tmp so we use sendFile
+app.get('/uploads/:filename', (req, res) => {
+  const filePath = path.join(UPLOADS_DIR, path.basename(req.params.filename));
+  if (fs.existsSync(filePath)) {
+    res.sendFile(filePath);
+  } else {
+    res.status(404).json({ success: false, message: 'File not found.' });
+  }
+});
 
 // ── Admin auth middleware ─────────────────────────────────────────────────────
 function requireAdmin(req, res, next) {
@@ -529,7 +540,11 @@ app.get('/admin', (_req, res) => {
 });
 
 // ── Start server ──────────────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`EnglishCoach server running on http://localhost:${PORT}`);
-  console.log(`Admin panel: http://localhost:${PORT}/admin`);
-});
+if (!IS_VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`EnglishCoach server running on http://localhost:${PORT}`);
+    console.log(`Admin panel: http://localhost:${PORT}/admin`);
+  });
+}
+
+module.exports = app;
