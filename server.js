@@ -14,9 +14,8 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'admin123';
 const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret_change_me';
 
-console.log('[DB] DATABASE_URL prefix:', process.env.DATABASE_URL ? process.env.DATABASE_URL.slice(0, 40) : 'UNDEFINED');
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: (process.env.DATABASE_URL || '').replace(/^﻿/, '').trim(),
   ssl: process.env.VERCEL || process.env.NODE_ENV === 'production'
     ? { rejectUnauthorized: false }
     : false,
