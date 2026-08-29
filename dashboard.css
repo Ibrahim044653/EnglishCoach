@@ -174,3 +174,28 @@
   .dash-hero { flex-direction: column; }
   .upgrade-banner { flex-direction: column; }
 }
+
+/* ── Comment section ──────────────────────────────────────────────────────────── */
+.comment-btn { position: relative; }
+.comment-btn.active { background: var(--violet); color: var(--purple); border-color: var(--purple); }
+.comment-count { font-size: .72rem; font-weight: 700; }
+
+.comment-section-row td { padding: 0 !important; background: #fafaf9; border-bottom: 2px solid var(--purple); }
+.comment-section { padding: 20px 24px; }
+.comment-section-title { font-family: 'Space Grotesk', sans-serif; font-size: .9rem; font-weight: 700; color: var(--ink); margin: 0 0 16px; }
+
+.comment-list { margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+.comment-loading, .comment-empty { font-size: .8rem; color: var(--muted); text-align: center; padding: 16px 0; }
+
+.comment-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.comment-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.comment-author { font-weight: 700; font-size: .8rem; color: var(--ink); }
+.comment-date { font-size: .72rem; color: var(--muted); }
+.comment-delete { margin-left: auto; background: none; border: none; cursor: pointer; color: var(--muted); font-size: .75rem; line-height: 1; padding: 2px 5px; border-radius: 4px; }
+.comment-delete:hover { background: #fee2e2; color: #dc2626; }
+.comment-text { font-size: .83rem; color: var(--ink); margin: 0; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+
+.comment-form { display: flex; gap: 10px; align-items: flex-start; }
+.comment-input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .83rem; font-family: 'DM Sans', sans-serif; resize: vertical; min-height: 60px; transition: border-color .15s; }
+.comment-input:focus { outline: none; border-color: var(--purple); }
+.comment-form .button-small { padding: 10px 16px; font-size: .78rem; white-space: nowrap; }

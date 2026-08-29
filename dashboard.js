@@ -139,7 +139,7 @@ function renderTable(courses) {
     const freeBadge = c.is_free ? `<span class="tbl-free-badge">${t.plan_free_label || 'Free'}</span>` : '';
 
     const pdfCell = c.pdfUrl
-      ? `<a class="btn-tbl-dl" href="${esc(c.pdfUrl)}" download title="${t.btn_download_pdf || 'Download PDF'}">
+      ? `<a class="btn-tbl-dl" href="${esc(c.pdfUrl)}" download onclick="enrollCourse('${esc(c.id)}')" title="${t.btn_download_pdf || 'Download PDF'}">
            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
            ${t.btn_download_pdf || 'Download PDF'}
          </a>`
@@ -158,6 +158,12 @@ function renderTable(courses) {
       <td><div class="tbl-desc">${esc(c.description || '')}</div></td>
       <td class="col-action">${pdfCell}</td>
       <td class="col-action">${audioCell}</td>
+      <td class="col-action">
+        <button class="btn-tbl-dl comment-btn" data-course-id="${esc(c.id)}" data-course-name="${esc(c.name)}">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="comment-count" data-course-id="${esc(c.id)}"></span>
+        </button>
+      </td>
     </tr>`;
   }).join('');
 
@@ -165,6 +171,13 @@ function renderTable(courses) {
   tbody.querySelectorAll('.audio-btn').forEach((btn) => {
     btn.addEventListener('click', () => toggleAudioPlayer(btn));
   });
+
+  // Wire comment buttons
+  tbody.querySelectorAll('.comment-btn').forEach(btn => {
+    btn.addEventListener('click', () => toggleComments(btn));
+  });
+  // Load comment counts
+  loadAllCommentCounts(courses);
 }
 
 function toggleAudioPlayer(btn) {
@@ -172,6 +185,8 @@ function toggleAudioPlayer(btn) {
   const audioUrl = btn.dataset.audio;
   const row = btn.closest('tr');
   const t = window.i18n ? (i18n.TRANSLATIONS[i18n.getLang()] || i18n.TRANSLATIONS['en']) : i18n.TRANSLATIONS['en'];
+
+  enrollCourse(courseId);
 
   // If there's already an open player, close it
   if (activeAudioRow) {
@@ -195,7 +210,7 @@ function toggleAudioPlayer(btn) {
   const playerRow = document.createElement('tr');
   playerRow.className = 'audio-player-row';
   playerRow.innerHTML = `
-    <td colspan="5">
+    <td colspan="6">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
         <audio controls autoplay style="flex:1;min-width:220px;height:38px">
           <source src="${audioUrl}">
@@ -253,7 +268,7 @@ async function loadCourses() {
   } catch (err) {
     console.error(err);
     const tbody = document.getElementById('coursesBody');
-    if (tbody) tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--muted)">
+    if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--muted)">
       ${tr('err_load_courses', 'Could not load courses.')} <button onclick="location.reload()" style="background:none;border:none;color:var(--purple);font-weight:700;cursor:pointer">${tr('btn_retry', 'Retry')}</button>
     </td></tr>`;
     showToast(tr('err_load_courses', 'Failed to load courses.'), 'error');
@@ -279,4 +294,153 @@ menuToggle?.addEventListener('click', () => {
 if (token && user) {
   updateHeader(user);
   loadCourses();
+}
+
+// ── Enrollment ────────────────────────────────────────────────────────────────
+function enrollCourse(courseId) {
+  fetch(`/api/courses/${courseId}/enroll`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` }
+  }).catch(() => {});
+}
+
+// ── Comments ──────────────────────────────────────────────────────────────────
+let activeCommentRow = null;
+let activeCommentCourseId = null;
+
+async function toggleComments(btn) {
+  const courseId = btn.dataset.courseId;
+  const courseName = btn.dataset.courseName;
+
+  // Close if same row is open
+  if (activeCommentRow && activeCommentCourseId === courseId) {
+    activeCommentRow.remove();
+    activeCommentRow = null;
+    activeCommentCourseId = null;
+    btn.classList.remove('active');
+    return;
+  }
+
+  // Close any other open comment row
+  if (activeCommentRow) {
+    activeCommentRow.remove();
+    activeCommentRow = null;
+    document.querySelectorAll('.comment-btn.active').forEach(b => b.classList.remove('active'));
+  }
+
+  btn.classList.add('active');
+  activeCommentCourseId = courseId;
+
+  const row = btn.closest('tr');
+  const commentRow = document.createElement('tr');
+  commentRow.className = 'comment-section-row';
+  commentRow.innerHTML = `<td colspan="6">
+    <div class="comment-section">
+      <h4 class="comment-section-title">💬 ${esc(courseName)}</h4>
+      <div class="comment-list" id="commentList-${esc(courseId)}">
+        <div class="comment-loading">Loading...</div>
+      </div>
+      <form class="comment-form" id="commentForm-${esc(courseId)}">
+        <textarea class="comment-input" placeholder="Share your thoughts on this lesson..." rows="2" maxlength="500"></textarea>
+        <button type="submit" class="button button-primary button-small">Post comment</button>
+      </form>
+    </div>
+  </td>`;
+
+  row.insertAdjacentElement('afterend', commentRow);
+  activeCommentRow = commentRow;
+
+  // Load comments
+  await loadComments(courseId);
+
+  // Wire form
+  const form = document.getElementById(`commentForm-${courseId}`);
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const textarea = form.querySelector('.comment-input');
+    const content = textarea.value.trim();
+    if (!content) return;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    try {
+      const res = await fetch(`/api/courses/${courseId}/comments`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content })
+      });
+      const data = await res.json();
+      if (data.success) {
+        textarea.value = '';
+        await loadComments(courseId);
+        updateCommentCount(courseId);
+      }
+    } catch {}
+    submitBtn.disabled = false;
+  });
+}
+
+async function loadComments(courseId) {
+  const list = document.getElementById(`commentList-${courseId}`);
+  if (!list) return;
+  try {
+    const res = await fetch(`/api/courses/${courseId}/comments`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error();
+    const comments = data.comments || [];
+    const countEl = document.querySelector(`.comment-count[data-course-id="${courseId}"]`);
+    if (countEl) countEl.textContent = comments.length > 0 ? ` (${comments.length})` : '';
+
+    if (comments.length === 0) {
+      list.innerHTML = '<p class="comment-empty">No comments yet. Be the first!</p>';
+      return;
+    }
+    list.innerHTML = comments.map(c => {
+      const isOwn = c.user_id === (user && user.id);
+      const date = new Date(c.created_at).toLocaleDateString();
+      return `<div class="comment-item" data-comment-id="${esc(c.id)}">
+        <div class="comment-meta">
+          <span class="comment-author">${esc(c.user_name)}</span>
+          <span class="comment-date">${date}</span>
+          ${isOwn ? `<button class="comment-delete" data-course-id="${esc(courseId)}" data-comment-id="${esc(c.id)}">✕</button>` : ''}
+        </div>
+        <p class="comment-text">${esc(c.content)}</p>
+      </div>`;
+    }).join('');
+
+    // Wire delete buttons
+    list.querySelectorAll('.comment-delete').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const cid = btn.dataset.courseId;
+        const cmtId = btn.dataset.commentId;
+        await fetch(`/api/courses/${cid}/comments/${cmtId}`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        await loadComments(cid);
+        updateCommentCount(cid);
+      });
+    });
+  } catch {
+    list.innerHTML = '<p class="comment-empty">Could not load comments.</p>';
+  }
+}
+
+async function loadAllCommentCounts(courses) {
+  for (const c of courses) {
+    updateCommentCount(c.id);
+  }
+}
+
+async function updateCommentCount(courseId) {
+  try {
+    const res = await fetch(`/api/courses/${courseId}/comments`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json();
+    if (!data.success) return;
+    const countEl = document.querySelector(`.comment-count[data-course-id="${courseId}"]`);
+    if (countEl) countEl.textContent = data.comments.length > 0 ? ` (${data.comments.length})` : '';
+  } catch {}
 }

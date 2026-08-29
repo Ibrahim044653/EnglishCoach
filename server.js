@@ -539,6 +539,70 @@ app.delete('/api/admin/courses/:id', requireAdmin, async (req, res) => {
   }
 });
 
+// POST /api/courses/:id/enroll — auto-enroll user when accessing a course
+app.post('/api/courses/:id/enroll', requireAuth, async (req, res) => {
+  try {
+    await pool.query(
+      'INSERT INTO course_enrollments (user_id, course_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+      [req.user.userId, req.params.id]
+    );
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Enroll course error:', err);
+    res.status(500).json({ success: false });
+  }
+});
+
+// GET /api/courses/:id/comments — get comments for a course
+app.get('/api/courses/:id/comments', requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT c.id, c.content, c.created_at, u.name AS user_name, c.user_id
+       FROM comments c JOIN users u ON c.user_id = u.id
+       WHERE c.course_id = $1 ORDER BY c.created_at DESC`,
+      [req.params.id]
+    );
+    res.json({ success: true, comments: result.rows });
+  } catch (err) {
+    console.error('Get comments error:', err);
+    res.status(500).json({ success: false });
+  }
+});
+
+// POST /api/courses/:id/comments — add a comment
+app.post('/api/courses/:id/comments', requireAuth, async (req, res) => {
+  try {
+    const { content } = req.body;
+    if (!content || !content.trim()) {
+      return res.status(400).json({ success: false, message: 'Comment cannot be empty.' });
+    }
+    const userResult = await pool.query('SELECT name FROM users WHERE id = $1', [req.user.userId]);
+    const result = await pool.query(
+      'INSERT INTO comments (user_id, course_id, content) VALUES ($1, $2, $3) RETURNING id, content, created_at, user_id',
+      [req.user.userId, req.params.id, content.trim()]
+    );
+    const comment = { ...result.rows[0], user_name: userResult.rows[0]?.name || 'User' };
+    res.status(201).json({ success: true, comment });
+  } catch (err) {
+    console.error('Post comment error:', err);
+    res.status(500).json({ success: false });
+  }
+});
+
+// DELETE /api/courses/:courseId/comments/:commentId — delete own comment
+app.delete('/api/courses/:courseId/comments/:commentId', requireAuth, async (req, res) => {
+  try {
+    await pool.query(
+      'DELETE FROM comments WHERE id = $1 AND user_id = $2',
+      [req.params.commentId, req.user.userId]
+    );
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Delete comment error:', err);
+    res.status(500).json({ success: false });
+  }
+});
+
 // ── Admin SPA fallback ────────────────────────────────────────────────────────
 app.get('/admin', (_req, res) => {
   res.sendFile(path.join(ADMIN_DIR, 'index.html'));
